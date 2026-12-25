@@ -1,0 +1,124 @@
+/* The Sealed Envelope Room: cream ledger paper, ink, vermilion seal stamps. */
+:root {
+  --paper: #f6efe1;
+  --paper-2: #fffaf0;
+  --ink: #1d2733;
+  --ink-soft: #4a5568;
+  --seal: #c73e2e;
+  --teal: #14655a;
+  --gold: #b98a2f;
+  --line: #d8cbb2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 28px 36px 40px; background: var(--paper); color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(185,138,47,.08) 32px);
+}
+.mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; }
+.masthead { display: flex; gap: 20px; align-items: flex-start; border-bottom: 3px double var(--ink); padding-bottom: 16px; }
+.seal {
+  flex: 0 0 auto; width: 72px; height: 72px; background: var(--seal); color: #fff7ea;
+  display: grid; place-items: center; font-size: 40px; border-radius: 8px;
+  transform: rotate(-3deg); box-shadow: 0 2px 0 rgba(0,0,0,.18);
+}
+h1 { margin: 0; font-size: 40px; letter-spacing: .5px; }
+.subtitle { color: var(--seal); font-size: 26px; }
+.tagline { margin: 6px 0 0; color: var(--ink-soft); max-width: 760px; line-height: 1.45; }
+.stamp-box {
+  margin-left: auto; border: 2px solid var(--seal); color: var(--seal); border-radius: 6px;
+  padding: 10px 16px; font-size: 15px; line-height: 1.7; transform: rotate(1.2deg);
+  background: rgba(199,62,46,.05); white-space: nowrap;
+}
+.stamp-box strong { font-size: 22px; }
+.tabs { display: flex; gap: 8px; margin: 18px 0; flex-wrap: wrap; }
+.tab {
+  font: inherit; font-size: 17px; padding: 8px 18px; cursor: pointer;
+  background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink);
+}
+.tab.active { background: var(--ink); color: var(--paper-2); }
+.screen { display: none; }
+.screen.active { display: block; }
+.card {
+  background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 10px;
+  padding: 16px 20px; margin: 14px 0; box-shadow: 0 1px 3px rgba(60,45,20,.08);
+}
+.card h2 { margin: 0 0 10px; font-size: 21px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.controls label { font-size: 16px; color: var(--ink-soft); }
+select, input[type="number"], input[type="text"] {
+  font: inherit; font-size: 16px; padding: 6px 10px; border: 1.5px solid var(--ink);
+  border-radius: 6px; background: #fff; color: var(--ink);
+}
+button {
+  font: inherit; font-size: 16px; padding: 7px 16px; cursor: pointer; border-radius: 6px;
+  border: 1.5px solid var(--ink); background: var(--paper-2); color: var(--ink);
+}
+button.primary { background: var(--seal); border-color: var(--seal); color: #fff7ea; }
+button:hover { filter: brightness(1.06); }
+.spacer { flex: 1; }
+.hint { color: var(--ink-soft); font-size: 15px; }
+
+/* Duel stage: two envelope cards facing one order slip. */
+.stage { display: grid; grid-template-columns: 1fr 340px 1fr; gap: 18px; margin: 14px 0; }
+.bot-card { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 12px; padding: 18px 20px; position: relative; }
+.bot-card.winner { border-color: var(--seal); box-shadow: 0 0 0 3px rgba(199,62,46,.18); }
+.bot-card .seat { font-size: 13px; letter-spacing: 2px; color: var(--ink-soft); text-transform: uppercase; }
+.bot-card h3 { margin: 2px 0 0; font-size: 30px; }
+.bot-card .motto { color: var(--ink-soft); font-style: italic; margin: 2px 0 12px; }
+.envelope {
+  border: 1.5px dashed var(--gold); border-radius: 8px; padding: 12px; text-align: center;
+  background: linear-gradient(160deg, #fffdf6, #f3e8cf); min-height: 96px;
+}
+.envelope .bid { font-size: 44px; font-weight: bold; }
+.envelope .bid.pass { color: var(--ink-soft); font-size: 30px; }
+.envelope .flap { font-size: 13px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+.won-stamp {
+  position: absolute; top: 14px; right: 14px; border: 2.5px solid var(--seal); color: var(--seal);
+  padding: 2px 10px; border-radius: 4px; font-weight: bold; transform: rotate(6deg); letter-spacing: 1px;
+}
+.meter { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
+.meter .bar { height: 14px; border: 1.5px solid var(--ink); border-radius: 7px; overflow: hidden; background: #fff; margin: 4px 0 8px; }
+.meter .fill { height: 100%; background: var(--teal); }
+.meter .fill.low { background: var(--seal); }
+.score-line { font-size: 20px; }
+.score-line strong { font-size: 28px; }
+.order-slip {
+  background: var(--ink); color: var(--paper-2); border-radius: 12px; padding: 18px 20px; text-align: center;
+}
+.order-slip .leg { letter-spacing: 2px; font-size: 13px; text-transform: uppercase; color: #cbbd97; }
+.order-slip .big { font-size: 34px; margin: 8px 0 2px; }
+.order-slip .row { display: flex; justify-content: space-around; margin-top: 12px; font-size: 16px; }
+.order-slip .row strong { display: block; font-size: 28px; color: #ffd98a; }
+.order-slip .verdict { margin-top: 14px; border-top: 1px solid #46536a; padding-top: 10px; font-size: 17px; line-height: 1.45; }
+.duel-total { text-align: center; font-size: 22px; margin: 6px 0 0; }
+.duel-total strong { color: var(--seal); font-size: 28px; }
+
+.ledger { font-size: 15.5px; line-height: 1.55; }
+.ledger table, .standings { border-collapse: collapse; width: 100%; }
+.ledger th, .ledger td, .standings th, .standings td {
+  border-bottom: 1px solid var(--line); padding: 5px 10px; text-align: left;
+}
+.ledger tr.current td { background: rgba(199,62,46,.09); font-weight: bold; }
+.ledger tr.future td { color: #a79b82; }
+.standings td.num, .standings th.num { text-align: right; }
+.standings tr:first-child td { font-weight: bold; }
+.rank-seal {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--seal); color: #fff7ea; font-size: 15px; margin-right: 8px;
+}
+.replay-hash { display: flex; gap: 42px; align-items: baseline; font-size: 18px; flex-wrap: wrap; }
+.replay-hash strong { font-size: 34px; color: var(--seal); }
+.why { font-size: 19px; line-height: 1.55; margin: 0; }
+.lab-headline { font-size: 24px; }
+.lab-headline strong { color: var(--seal); font-size: 34px; }
+.code {
+  background: var(--ink); color: #f3e8cf; padding: 16px 20px; border-radius: 10px;
+  font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 15px; line-height: 1.55; overflow-x: auto;
+}
+textarea {
+  width: 100%; font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 13.5px;
+  border: 1.5px solid var(--line); border-radius: 8px; padding: 12px; background: #fffdf6; color: var(--ink);
+}
+footer { margin-top: 28px; border-top: 3px double var(--ink); padding-top: 10px; color: var(--ink-soft); font-size: 15px; }
+@media (max-width: 900px) { .stage { grid-template-columns: 1fr; } body { padding: 18px; } }
